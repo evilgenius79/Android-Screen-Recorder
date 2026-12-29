@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -81,6 +82,24 @@
 
         <Spinner
             android:id="@id/capture"
+            style="@style/SettingSpinner" />
+
+        <Switch
+            android:id="@+id/floating"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="20dp"
+            android:text="@string/label_floating"
+            tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+        <TextView
+            style="@style/SettingLabel"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/floating_mode"
+            android:text="@string/label_floating_mode" />
+
+        <Spinner
+            android:id="@id/floating_mode"
             style="@style/SettingSpinner" />
 
         <Button

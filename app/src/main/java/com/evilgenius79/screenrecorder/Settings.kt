@@ -23,6 +23,15 @@ class Settings(
         const val KEY_AUDIO = "audio"
         const val KEY_CODEC = "codec"
         const val KEY_CAPTURE = "capture"
+        const val KEY_FLOATING = "floating"
+        const val KEY_FLOATING_MODE = "floating_mode"
+        const val KEY_FLOATING_X = "floating_x"
+        const val KEY_FLOATING_Y = "floating_y"
+
+        /** What the floating button does while the screen is being captured. */
+        const val FLOATING_BLACKOUT = 0
+        const val FLOATING_VISIBLE = 1
+        const val FLOATING_HIDDEN = 2
 
         const val AUDIO_NONE = 0
         const val AUDIO_MIC = 1
@@ -37,6 +46,7 @@ class Settings(
             KEY_AUDIO to AUDIO_DEVICE,
             KEY_CODEC to 0,
             KEY_CAPTURE to 0,
+            KEY_FLOATING_MODE to FLOATING_BLACKOUT,
         )
 
         private val SHORT_SIDES = intArrayOf(0, 1080, 720, 480)

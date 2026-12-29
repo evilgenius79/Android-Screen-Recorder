@@ -84,6 +84,7 @@ class RecorderService : Service() {
     override fun onDestroy() {
         instance = null
         setRecording(false)
+        setActive(false)
         worker.shutdown()
         super.onDestroy()
     }
@@ -285,6 +286,7 @@ class RecorderService : Service() {
 
     private fun becomeIdle() {
         setRecording(false)
+        setActive(false)
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
@@ -381,18 +383,47 @@ class RecorderService : Service() {
         var isRecording = false
             private set
 
-        /** Listeners are called on the main thread whenever [isRecording] changes. */
+        /**
+         * True from the moment a recording is handed to the service until capture has completely
+         * shut down. Wider than [isRecording] on both ends: it covers encoder start-up and the
+         * final flush, when the screen is (or may still be) being captured.
+         */
+        @Volatile
+        var isActive = false
+            private set
+
+        /** True while [RecordActivity] is showing the permission / capture prompts. */
+        @Volatile
+        var isRequesting = false
+            private set
+
+        /** Listeners are called on the main thread whenever any of the state above changes. */
         fun addListener(listener: () -> Unit) = listeners.add(listener)
         fun removeListener(listener: () -> Unit) = listeners.remove(listener)
 
         /** Starts recording with the result of the system's screen-capture prompt. */
         fun start(context: Context, resultCode: Int, resultData: Intent) {
-            context.startForegroundService(
-                Intent(context, RecorderService::class.java)
-                    .setAction(ACTION_START)
-                    .putExtra(EXTRA_RESULT_CODE, resultCode)
-                    .putExtra(EXTRA_RESULT_DATA, resultData),
-            )
+            // Marked active before the service even launches, so the floating button can get
+            // out of the picture with no gap between the prompt closing and capture starting.
+            setActive(true)
+            try {
+                context.startForegroundService(
+                    Intent(context, RecorderService::class.java)
+                        .setAction(ACTION_START)
+                        .putExtra(EXTRA_RESULT_CODE, resultCode)
+                        .putExtra(EXTRA_RESULT_DATA, resultData),
+                )
+            } catch (e: Exception) {
+                Log.e(TAG, "Could not launch the recorder service", e)
+                setActive(false)
+            }
+        }
+
+        /** Called by [RecordActivity] as its prompts open and close. Main thread. */
+        fun setRequesting(requesting: Boolean) {
+            if (isRequesting == requesting) return
+            isRequesting = requesting
+            listeners.forEach { it() }
         }
 
         /** Stops the current recording, if any. Call on the main thread. */
@@ -403,6 +434,12 @@ class RecorderService : Service() {
         private fun setRecording(recording: Boolean) {
             if (isRecording == recording) return
             isRecording = recording
+            listeners.forEach { it() }
+        }
+
+        private fun setActive(active: Boolean) {
+            if (isActive == active) return
+            isActive = active
             listeners.forEach { it() }
         }
     }

@@ -30,4 +30,10 @@
         <item>Entire screen</item>
         <item>Ask each time (one app or entire screen)</item>
     </string-array>
+    <!-- Order matters: see Settings.FLOATING_*. -->
+    <string-array name="floating_modes">
+        <item>Black square in the video</item>
+        <item>Show in the video</item>
+        <item>Hide until recording stops</item>
+    </string-array>
 </resources>

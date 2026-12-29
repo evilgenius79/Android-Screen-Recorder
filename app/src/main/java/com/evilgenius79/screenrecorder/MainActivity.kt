@@ -5,6 +5,7 @@ import android.app.StatusBarManager
 import android.content.ComponentName
 import android.content.Intent
 import android.graphics.drawable.Icon
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -12,13 +13,17 @@ import android.view.WindowInsets
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.CompoundButton
 import android.widget.Spinner
+import android.widget.Switch
 import android.widget.Toast
 
 /** Settings screen with a start/stop button. */
 class MainActivity : Activity() {
 
     private lateinit var recordButton: Button
+    private lateinit var floatingSwitch: Switch
+    private val floatingListener = CompoundButton.OnCheckedChangeListener { _, on -> setFloating(on) }
     private val refresh: () -> Unit = { updateRecordButton() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +52,10 @@ class MainActivity : Activity() {
             findViewById<View>(R.id.capture_label).visibility = View.GONE
         }
 
+        bind(R.id.floating_mode, R.array.floating_modes, Settings.KEY_FLOATING_MODE)
+        floatingSwitch = findViewById(R.id.floating)
+        floatingSwitch.setOnCheckedChangeListener(floatingListener)
+
         val addTile = findViewById<Button>(R.id.add_tile)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             addTile.setOnClickListener { requestTile() }
@@ -67,6 +76,42 @@ class MainActivity : Activity() {
         super.onStop()
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Coming back from the "display over other apps" screen, or after the button was
+        // turned off from its notification: make the switch and the button match reality.
+        val wanted = Settings.prefs(this).getBoolean(Settings.KEY_FLOATING, false)
+        val allowed = android.provider.Settings.canDrawOverlays(this)
+        if (wanted && allowed && !OverlayService.running) OverlayService.start(this)
+        showFloatingState(wanted && allowed)
+    }
+
+    private fun setFloating(on: Boolean) {
+        Settings.prefs(this).edit().putBoolean(Settings.KEY_FLOATING, on).apply()
+        when {
+            !on -> OverlayService.stop(this)
+            android.provider.Settings.canDrawOverlays(this) -> OverlayService.start(this)
+            else -> {
+                // The user has to grant this one by hand on a system settings screen.
+                showFloatingState(false)
+                Toast.makeText(this, R.string.toast_overlay_permission, Toast.LENGTH_LONG).show()
+                startActivity(
+                    Intent(
+                        android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:$packageName"),
+                    ),
+                )
+            }
+        }
+    }
+
+    /** Moves the switch without triggering its listener. */
+    private fun showFloatingState(on: Boolean) {
+        floatingSwitch.setOnCheckedChangeListener(null)
+        floatingSwitch.isChecked = on
+        floatingSwitch.setOnCheckedChangeListener(floatingListener)
+    }
+
     private fun updateRecordButton() {
         recordButton.setText(if (RecorderService.isRecording) R.string.stop_recording else R.string.start_recording)
     }
@@ -82,6 +127,8 @@ class MainActivity : Activity() {
         spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 prefs.edit().putInt(key, position).apply()
+                // Let a showing floating button pick up the change.
+                if (OverlayService.running) OverlayService.start(this@MainActivity)
             }
 
             override fun onNothingSelected(parent: AdapterView<*>?) = Unit

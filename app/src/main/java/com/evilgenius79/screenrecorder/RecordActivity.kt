@@ -18,6 +18,8 @@ import android.os.Bundle
  */
 class RecordActivity : Activity() {
 
+    private var requesting = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (RecorderService.isRecording) {
@@ -25,6 +27,8 @@ class RecordActivity : Activity() {
             finish()
             return
         }
+        requesting = true
+        RecorderService.setRequesting(true)
         if (savedInstanceState != null) return // Recreated while a system dialog is still open.
 
         val missing = buildList {
@@ -61,6 +65,11 @@ class RecordActivity : Activity() {
             RecorderService.start(this, resultCode, data)
         }
         finish()
+    }
+
+    override fun onDestroy() {
+        if (requesting) RecorderService.setRequesting(false)
+        super.onDestroy()
     }
 
     private fun granted(permission: String) = checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
