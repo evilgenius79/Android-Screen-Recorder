@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Order matters: Settings.kt maps each position to a value. -->
+    <string-array name="resolutions">
+        <item>Native</item>
+        <item>1080p</item>
+        <item>720p</item>
+        <item>480p</item>
+    </string-array>
+    <string-array name="frame_rates">
+        <item>30 fps</item>
+        <item>60 fps</item>
+    </string-array>
+    <string-array name="qualities">
+        <item>High</item>
+        <item>Medium</item>
+        <item>Low (smallest files)</item>
+    </string-array>
+    <string-array name="audio_sources">
+        <item>None</item>
+        <item>Microphone</item>
+        <item>Device audio</item>
+        <item>Device audio + microphone</item>
+    </string-array>
+    <string-array name="codecs">
+        <item>H.264 (plays everywhere)</item>
+        <item>HEVC (smaller files)</item>
+    </string-array>
+    <string-array name="capture_modes">
+        <item>Entire screen</item>
+        <item>Ask each time (one app or entire screen)</item>
+    </string-array>
+</resources>

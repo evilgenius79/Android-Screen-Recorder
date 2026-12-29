@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Screen Recorder</string>
+
+    <string name="start_recording">Start recording</string>
+    <string name="stop_recording">Stop recording</string>
+    <string name="label_resolution">Resolution</string>
+    <string name="label_fps">Frame rate</string>
+    <string name="label_quality">Quality</string>
+    <string name="label_audio">Audio</string>
+    <string name="label_codec">Video codec</string>
+    <string name="label_capture">Capture</string>
+    <string name="add_tile">Add Quick Settings tile</string>
+    <string name="hint">Recordings are saved to Movies/ScreenRecorder. Stop from the tile, the notification, or this screen.</string>
+
+    <string name="tile_label">Record screen</string>
+    <string name="tile_stop">Recording</string>
+
+    <string name="channel_recording">Recording in progress</string>
+    <string name="channel_saved">Finished recordings</string>
+    <string name="notification_recording">Recording screen</string>
+    <string name="notification_tap_to_stop">Tap to stop</string>
+    <string name="notification_saved">Recording saved</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_share">Share</string>
+    <string name="action_delete">Delete</string>
+
+    <string name="toast_no_audio">Recording without audio: the audio source could not be opened</string>
+    <string name="toast_failed">Recording could not be saved</string>
+    <string name="toast_start_failed">Could not start recording: %1$s</string>
+    <string name="toast_tile_exists">The tile is already in Quick Settings</string>
+</resources>

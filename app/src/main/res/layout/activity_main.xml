@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:textSize="28sp" />
+
+        <Button
+            android:id="@+id/record"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/record_red"
+            android:text="@string/start_recording"
+            android:textColor="@android:color/white"
+            android:textSize="18sp" />
+
+        <TextView
+            style="@style/SettingLabel"
+            android:labelFor="@+id/resolution"
+            android:text="@string/label_resolution" />
+
+        <Spinner
+            android:id="@id/resolution"
+            style="@style/SettingSpinner" />
+
+        <TextView
+            style="@style/SettingLabel"
+            android:labelFor="@+id/fps"
+            android:text="@string/label_fps" />
+
+        <Spinner
+            android:id="@id/fps"
+            style="@style/SettingSpinner" />
+
+        <TextView
+            style="@style/SettingLabel"
+            android:labelFor="@+id/quality"
+            android:text="@string/label_quality" />
+
+        <Spinner
+            android:id="@id/quality"
+            style="@style/SettingSpinner" />
+
+        <TextView
+            style="@style/SettingLabel"
+            android:labelFor="@+id/audio"
+            android:text="@string/label_audio" />
+
+        <Spinner
+            android:id="@id/audio"
+            style="@style/SettingSpinner" />
+
+        <TextView
+            style="@style/SettingLabel"
+            android:labelFor="@+id/codec"
+            android:text="@string/label_codec" />
+
+        <Spinner
+            android:id="@id/codec"
+            style="@style/SettingSpinner" />
+
+        <TextView
+            android:id="@+id/capture_label"
+            style="@style/SettingLabel"
+            android:labelFor="@+id/capture"
+            android:text="@string/label_capture" />
+
+        <Spinner
+            android:id="@id/capture"
+            style="@style/SettingSpinner" />
+
+        <Button
+            android:id="@+id/add_tile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="@string/add_tile" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/hint"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Small" />
+    </LinearLayout>
+</ScrollView>
